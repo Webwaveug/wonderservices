@@ -1,0 +1,92 @@
+import { Link } from "@tanstack/react-router";
+import { Building2, Mic2, Music, Plane, Shirt, Sparkles, Speaker, ShoppingBag, Youtube, Check } from "lucide-react";
+import { EMAIL, services, songs, thumb, watchUrl, YOUTUBE_CHANNEL } from "@/lib/site-data";
+import { SectionTitle } from "./PageHero";
+import tee from "@/assets/tee.jpg.asset.json";
+import hoodie from "@/assets/hoodie.jpg.asset.json";
+import cap from "@/assets/cap.jpg.asset.json";
+import tote from "@/assets/tote.jpg.asset.json";
+
+const icons = { Music, Mic2, Sparkles, Speaker, Shirt, Plane, Building2 };
+
+export function ServiceCards() {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s) => {
+        const Icon = icons[s.icon];
+        return (
+          <article key={s.title} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/50">
+            <div className="absolute inset-x-0 top-0 h-1 bg-brand-gradient opacity-0 transition-opacity group-hover:opacity-100" />
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient text-primary-foreground"><Icon className="h-6 w-6" /></span>
+            <h3 className="mt-5 text-3xl">{s.title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
+            <ul className="mt-4 space-y-1 text-sm">
+              {s.points.map((p) => <li key={p} className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" />{p}</li>)}
+            </ul>
+          </article>
+        );
+      })}
+      <Link to="/contact" className="grid place-items-center rounded-2xl bg-brand-gradient p-6 text-center text-primary-foreground">
+        <span><span className="block font-display text-4xl">Start a project</span><span className="text-sm font-semibold">Talk to our team →</span></span>
+      </Link>
+    </div>
+  );
+}
+
+const merch = [
+  { name: "Wonder Music Tee", price: "$30", img: tee.url },
+  { name: "Next Level Hoodie", price: "$60", img: hoodie.url },
+  { name: "Crown Snapback", price: "$25", img: cap.url },
+  { name: "Wonder Tote Bag", price: "$20", img: tote.url },
+];
+
+export function MerchSection() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-20">
+      <SectionTitle eyebrow="Royce Khan Garments" title="Official Merchandise" text="Wear the crown. Official Wonder Music merch, designed and printed by our fashion division." />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {merch.map((m) => (
+          <article key={m.name} className="group overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="aspect-square overflow-hidden"><img src={m.img} alt={m.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+            <div className="flex items-center justify-between gap-3 p-5">
+              <div className="min-w-0"><h3 className="truncate text-2xl">{m.name}</h3><p className="font-semibold text-primary">{m.price}</p></div>
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Merch order: " + m.name)}`} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-gradient px-4 py-2 text-sm font-semibold text-primary-foreground">
+                <ShoppingBag className="h-4 w-4" /> Order
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function BuyMusicSection() {
+  const picks = songs.slice(0, 4);
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-20">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-14">
+        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-gradient opacity-30 blur-3xl" aria-hidden />
+        <div className="relative grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Support the music</p>
+            <h2 className="mt-2 text-6xl md:text-7xl">Buy <span className="text-brand-gradient">Wonder Music</span></h2>
+            <p className="mt-4 text-muted-foreground">Every stream, download and purchase helps Stviez and the Wonder Music family keep creating. Get the songs, subscribe on YouTube and share with your people.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Buy Wonder Music")}`} className="rounded-full bg-brand-gradient px-6 py-3 font-semibold text-primary-foreground glow-brand">Buy music</a>
+              <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-semibold hover:border-primary"><Youtube className="h-5 w-5" /> Subscribe</a>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {picks.map((s) => (
+              <a key={s.id} href={watchUrl(s.id)} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-xl border border-border">
+                <div className="aspect-square overflow-hidden"><img src={thumb(s.id)} alt={`${s.title} cover`} loading="lazy" className="h-full w-full scale-[1.34] object-cover" /></div>
+                <p className="truncate p-3 font-display text-xl">{s.title}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
