@@ -1,12 +1,28 @@
-export type Song = { id: string; title: string; artist: string; tag: string };
+import mubukadde from "@/assets/poster-mubukadde.png.asset.json";
+import abayala from "@/assets/poster-abayala.png.asset.json";
+import loketo from "@/assets/poster-loketo.jpeg.asset.json";
+import mamboMingi from "@/assets/poster-mambo-mingi.png.asset.json";
+import bwotyo from "@/assets/poster-bwotyo.png.asset.json";
+import keepMoving from "@/assets/poster-keep-moving.png.asset.json";
+import musicPromotion from "@/assets/service-music-promotion.jpg.asset.json";
+import artistManagement from "@/assets/service-artist-management.jpg.asset.json";
+import eventsManagement from "@/assets/service-events-management.jpg.asset.json";
+import stageManagement from "@/assets/service-stage-management.jpg.asset.json";
+import toursTravel from "@/assets/service-tours-travel.jpg.asset.json";
+import commercialCleaning from "@/assets/service-commercial-cleaning.jpg.asset.json";
+import garmentDesign from "@/assets/service-garment-design.jpg.asset.json";
+import productPromotion from "@/assets/service-product-promotion.jpg.asset.json";
+import stage from "@/assets/stage.jpg.asset.json";
+
+export type Song = { id: string; title: string; artist: string; tag: string; poster?: string };
 
 export const songs: Song[] = [
-  { id: "cSnj9Jhmjh0", title: "Mubukadde", artist: "Stviez Osito", tag: "Latest Single" },
-  { id: "fs9pTA4MFHc", title: "Abayala", artist: "Stviez Osito", tag: "Official Video" },
-  { id: "RF6_WfDx3jQ", title: "Loketo", artist: "Stviez Osito", tag: "New Release" },
-  { id: "9t5hQ2B5uoA", title: "Mambo Mingi Remix", artist: "Stviez", tag: "Remix" },
-  { id: "DG2zNTfXtbo", title: "Bwotyo", artist: "Stviez x Amara", tag: "Official Video" },
-  { id: "t6sVzOkJ_mQ", title: "Keep Moving", artist: "Stviez & Didi", tag: "Official HD" },
+  { id: "cSnj9Jhmjh0", title: "Mubukadde", artist: "Stviez Osito", tag: "Latest Single", poster: mubukadde.url },
+  { id: "fs9pTA4MFHc", title: "Abayala", artist: "Stviez Osito", tag: "Official Video", poster: abayala.url },
+  { id: "RF6_WfDx3jQ", title: "Loketo", artist: "Stviez Osito", tag: "New Release", poster: loketo.url },
+  { id: "9t5hQ2B5uoA", title: "Mambo Mingi Remix", artist: "Stviez", tag: "Remix", poster: mamboMingi.url },
+  { id: "DG2zNTfXtbo", title: "Bwotyo", artist: "Stviez x Amara", tag: "Official Video", poster: bwotyo.url },
+  { id: "t6sVzOkJ_mQ", title: "Keep Moving", artist: "Stviez & Didi", tag: "Official HD", poster: keepMoving.url },
   { id: "-iTx3dio0ao", title: "Sure", artist: "Stviez x Didi", tag: "Collaboration" },
   { id: "snT6J-W1HuI", title: "Sidung", artist: "Stviez ft Adhima", tag: "Featuring" },
   { id: "FeY7pwafvNY", title: "Kebatugase", artist: "Stviez Osito", tag: "Album" },
@@ -18,22 +34,63 @@ export const YOUTUBE_CHANNEL = "https://www.youtube.com/results?search_query=Stv
 export const EMAIL = "support@wonderservices.co";
 export const ADDRESS = "13805 Lemoli Ave, Apt 35, Hawthorne, CA 90250, USA";
 
-export const divisions = [
-  { name: "Wonder Music", text: "Music promotion, artist development and management support, helping artists organise their work and connect with listeners." },
-  { name: "Wonder Management", text: "Coordination and management support for artists, creative projects, events and promotional activities." },
-  { name: "Wonder Fashion", text: "Garment design, artist costumes, merchandise printing and branding through the Royce Khan Garments label." },
-  { name: "Wonder Production", text: "Event, stage and production coordination for concerts, recordings, performances and corporate occasions." },
+export type Offering = {
+  slug: string;
+  name: string;
+  text: string;
+  description: string;
+  points: readonly string[];
+  image: string;
+  icon?: keyof typeof serviceIcons;
+};
+
+export const divisions: Offering[] = [
+  {
+    slug: "wonder-music",
+    name: "Wonder Music",
+    text: "Music promotion, artist development and management support, helping artists organise their work and connect with listeners.",
+    description: "Our founding division brings releases, artist identity and audience growth together. We shape practical campaigns around each song and help artists move from a finished recording to a release people can discover, hear and remember.",
+    points: ["Release planning and promotion", "Artist development", "Media and audience engagement", "Music and video distribution support"],
+    image: stage.url,
+  },
+  {
+    slug: "wonder-management",
+    name: "Wonder Management",
+    text: "Coordination and management support for artists, creative projects, events and promotional activities.",
+    description: "Wonder Management keeps creative work organised. We coordinate schedules, people and project requirements so artists and clients can focus on the performance, release or experience they want to deliver.",
+    points: ["Career and project coordination", "Appearance and tour schedules", "Partner and supplier liaison", "Promotional activity planning"],
+    image: artistManagement.url,
+  },
+  {
+    slug: "wonder-fashion",
+    name: "Wonder Fashion",
+    text: "Garment design, artist costumes, merchandise printing and branding through the Royce Khan Garments label.",
+    description: "Wonder Fashion turns creative identity into clothing people want to wear. Through Royce Khan Garments, we support custom performance pieces, merchandise and branded garments from concept through production coordination.",
+    points: ["Artist costumes and stage wear", "Garment design", "Merchandise printing", "Clothing and brand identity"],
+    image: garmentDesign.url,
+  },
+  {
+    slug: "wonder-production",
+    name: "Wonder Production",
+    text: "Event, stage and production coordination for concerts, recordings, performances and corporate occasions.",
+    description: "Wonder Production coordinates the technical and practical details behind memorable live and recorded work. We help bring performers, crews, equipment and schedules together around a clear production plan.",
+    points: ["Stage and technical coordination", "Rehearsal and recording support", "Live performance planning", "Event production logistics"],
+    image: stageManagement.url,
+  },
 ];
 
+export const serviceIcons = { Music: "Music", Mic2: "Mic2", Sparkles: "Sparkles", Speaker: "Speaker", Shirt: "Shirt", Plane: "Plane", Building2: "Building2", Megaphone: "Megaphone" } as const;
+
 export const services = [
-  { icon: "Music", title: "Music Promotion", text: "Release plans, promotional timelines, press materials and digital visibility for tracks, EPs and albums.", points: ["Release planning", "Press & publicity", "Media engagement"] },
-  { icon: "Mic2", title: "Artist Management", text: "Coordination of promotional activities, appearances, tours, recording and release activities.", points: ["Career coordination", "Scheduling", "Tour support"] },
-  { icon: "Sparkles", title: "Events Management", text: "Planning and coordinating events with attention to performers, organisers, partners and guests.", points: ["Concerts", "Corporate events", "Run-of-show"] },
-  { icon: "Speaker", title: "Stage & Production", text: "Coordination of rehearsals, recordings and performances, scaled to each project.", points: ["Rehearsals", "Recordings", "Live shows"] },
-  { icon: "Shirt", title: "Wonder Fashion", text: "Royce Khan Garments: artist costumes, performance wear, merchandise printing and branding.", points: ["Costumes", "Merch printing", "Branding"] },
-  { icon: "Plane", title: "Tours & Travel", text: "Travel coordination for artists, teams and travellers connected to music and events.", points: ["Itineraries", "Team travel", "Logistics"] },
-  { icon: "Building2", title: "Commercial Cleaning", text: "Dependable cleaning for commercial spaces, venues and event environments.", points: ["Routine cleaning", "Venue cleaning", "Scheduled plans"] },
-] as const;
+  { slug: "music-promotion", icon: "Music", name: "Music Promotion", text: "Release plans, promotional timelines, press materials and digital visibility for tracks, EPs and albums.", description: "We build focused promotional campaigns that give each release a clear story, a practical timeline and consistent audience outreach across digital and media channels.", points: ["Release planning", "Press and publicity", "Media engagement", "Digital campaign coordination"], image: musicPromotion.url },
+  { slug: "artist-management", icon: "Mic2", name: "Artist Management", text: "Coordination of promotional activities, appearances, tours, recording and release activities.", description: "We help artists organise the moving parts of their careers, from schedules and appearances to recording priorities, release activity and professional relationships.", points: ["Career coordination", "Scheduling", "Tour support", "Appearance coordination"], image: artistManagement.url },
+  { slug: "events-management", icon: "Sparkles", name: "Events Management", text: "Planning and coordinating events with attention to performers, organisers, partners and guests.", description: "From the first brief to the final guest departure, we coordinate the people, timing and practical details that make concerts, celebrations and corporate occasions run smoothly.", points: ["Concerts and showcases", "Corporate events", "Run-of-show planning", "Supplier and guest coordination"], image: eventsManagement.url },
+  { slug: "stage-management", icon: "Speaker", name: "Stage Management", text: "Coordination of rehearsals, stage requirements, recordings and performances, scaled to each project.", description: "We keep performers, crews and production teams aligned before and during a show, with clear stage plans, rehearsal coordination and attentive live-show support.", points: ["Stage planning", "Rehearsal coordination", "Technical requirements", "Live show support"], image: stageManagement.url },
+  { slug: "tours-travel", icon: "Plane", name: "Tours & Travel", text: "Travel coordination for artists, teams and travellers connected to music and events.", description: "We coordinate travel around the real rhythm of a tour or event, helping artists and teams organise itineraries, timing and the practical details between destinations.", points: ["Travel itineraries", "Team travel", "Tour logistics", "Schedule coordination"], image: toursTravel.url },
+  { slug: "commercial-cleaning", icon: "Building2", name: "Commercial Cleaning", text: "Dependable cleaning for commercial spaces, venues and event environments.", description: "Our commercial cleaning service supports professional spaces with dependable routines, clear expectations and cleaning plans shaped around each premises or event.", points: ["Routine commercial cleaning", "Venue cleaning", "Event clean-up", "Scheduled cleaning plans"], image: commercialCleaning.url },
+  { slug: "garment-design-branding", icon: "Shirt", name: "Garment Design & Branding", text: "Royce Khan Garments: artist costumes, performance wear, merchandise printing and branding.", description: "We translate an artist, event or organisation's identity into custom garments and branded merchandise, coordinating design choices and production requirements.", points: ["Custom garment design", "Artist costumes", "Merchandise printing", "Brand application"], image: garmentDesign.url },
+  { slug: "product-promotion", icon: "Megaphone", name: "Product Promotion", text: "Creative promotion and coordinated campaigns that help products reach the right audience.", description: "We help businesses present products with clear messaging, creative campaign ideas and coordinated promotional activity across relevant audience touchpoints.", points: ["Campaign planning", "Product messaging", "Promotional content", "Launch coordination"], image: productPromotion.url },
+] as const satisfies readonly Offering[];
 
 export const values = [
   ["Creativity", "We bring fresh thinking and imaginative solutions to every project."],

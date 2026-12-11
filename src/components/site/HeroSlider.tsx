@@ -18,15 +18,16 @@ export function HeroSlider() {
   }, [paused]);
   const s = slides[i] ?? slides[0]!;
   const go = (d: number) => setI((x) => (x + d + slides.length) % slides.length);
+  const poster = s.poster ?? thumb(s.id);
 
   return (
     <section className="relative overflow-hidden border-b border-border" aria-roledescription="carousel" aria-label="Latest releases">
-      <img src={thumb(s.id)} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl" />
+      <img src={poster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl" />
       <div className="absolute inset-0 bg-linear-to-r from-background via-background/90 to-background/40" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:py-20">
         <div key={s.id} className="animate-in fade-in slide-in-from-left-4 duration-700">
           <p className="inline-block rounded-full border border-primary/40 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-primary">{s.tag}</p>
-          <h1 className="mt-5 text-7xl leading-[0.9] md:text-9xl">
+          <h1 className="mt-5 text-7xl leading-[0.9] md:text-8xl xl:text-9xl">
             <span className="text-brand-gradient">{s.title}</span>
           </h1>
           <p className="mt-3 font-display text-3xl tracking-wide text-muted-foreground">{s.artist}</p>
@@ -38,9 +39,10 @@ export function HeroSlider() {
             <Link to="/media" className="rounded-full border border-border px-6 py-3 font-semibold hover:border-primary">All music</Link>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-md">
-          <div key={s.id} className="relative aspect-square overflow-hidden rounded-2xl border border-border glow-brand animate-in fade-in zoom-in-95 duration-700">
-            <img src={thumb(s.id)} alt={`${s.title} cover`} className="h-full w-full scale-[1.34] object-cover" fetchPriority="high" />
+        <div className="mx-auto w-full max-w-2xl">
+          <div key={s.id} className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-border bg-card glow-brand animate-in fade-in zoom-in-95 duration-700">
+            <img src={poster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-xl" />
+            <img src={poster} alt={`${s.title} official artwork`} className="relative h-full w-full object-contain" fetchPriority="high" />
           </div>
         </div>
       </div>

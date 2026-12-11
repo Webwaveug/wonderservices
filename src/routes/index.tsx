@@ -5,8 +5,8 @@ import { VideoGrid } from "@/components/site/VideoGrid";
 import { BuyMusicSection, MerchSection, ServiceCards } from "@/components/site/Sections";
 import { songs } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
-import stage from "@/assets/stage.jpg.asset.json";
-import logoDark from "@/assets/wonder-music-logo-dark.jpg.asset.json";
+import aboutWonder from "@/assets/about-wonder.jpeg.asset.json";
+import founder from "@/assets/steven-osito.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => seo("Wonder Music – Next Level", "Wonder Services Limited: music promotion, artist management, events, fashion and more. Home of Wonder Music and Stviez Osito."),
@@ -28,15 +28,15 @@ function Index() {
           </div>
           <Link to="/about" className="mt-8 inline-block rounded-full bg-brand-gradient px-6 py-3 font-semibold text-primary-foreground">More about us</Link>
         </div>
-        <div className="relative overflow-hidden rounded-3xl border border-border">
-          <img src={logoDark.url} alt="Wonder Music – Next Level" loading="lazy" className="w-full" />
+        <div className="relative overflow-hidden rounded-3xl border border-border glow-brand">
+          <img src={aboutWonder.url} alt="Steven Osito and a collaborator in the recording studio" loading="lazy" className="aspect-[3/2] w-full object-cover" />
         </div>
       </section>
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="overflow-hidden rounded-3xl border border-border glow-brand">
-            <img src={stage.url} alt="Stviez performing live on stage" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img src={founder.url} alt="Wonder Services founder Steven Osito, known as Stviez" loading="lazy" className="aspect-[3/2] w-full object-cover" />
           </div>
           <div>
             <SectionTitle eyebrow="Our Founder" title="Steven Osito – Stviez" />

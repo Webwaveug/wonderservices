@@ -12,11 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArtistsRouteImport } from './routes/artists'
+import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DivisionsRouteImport } from './routes/divisions'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as DivisionsSlugRouteImport } from './routes/divisions_.$slug'
+import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,6 +34,11 @@ const AboutRoute = AboutRouteImport.update({
 const ArtistsRoute = ArtistsRouteImport.update({
   id: '/artists',
   path: '/artists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingRoute = BookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -58,37 +66,56 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DivisionsSlugRoute = DivisionsSlugRouteImport.update({
+  id: '/divisions_/$slug',
+  path: '/divisions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services_/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/artists': typeof ArtistsRoute
+  '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/divisions': typeof DivisionsRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/services': typeof ServicesRoute
+  '/divisions/$slug': typeof DivisionsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/artists': typeof ArtistsRoute
+  '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/divisions': typeof DivisionsRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/services': typeof ServicesRoute
+  '/divisions/$slug': typeof DivisionsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/artists': typeof ArtistsRoute
+  '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/divisions': typeof DivisionsRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/services': typeof ServicesRoute
+  '/divisions_/$slug': typeof DivisionsSlugRoute
+  '/services_/$slug': typeof ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,42 +123,54 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/artists'
+    | '/booking'
     | '/contact'
     | '/divisions'
     | '/media'
     | '/news'
     | '/services'
+    | '/divisions/$slug'
+    | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/artists'
+    | '/booking'
     | '/contact'
     | '/divisions'
     | '/media'
     | '/news'
     | '/services'
+    | '/divisions/$slug'
+    | '/services/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/artists'
+    | '/booking'
     | '/contact'
     | '/divisions'
     | '/media'
     | '/news'
     | '/services'
+    | '/divisions_/$slug'
+    | '/services_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ArtistsRoute: typeof ArtistsRoute
+  BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
   DivisionsRoute: typeof DivisionsRoute
   MediaRoute: typeof MediaRoute
   NewsRoute: typeof NewsRoute
   ServicesRoute: typeof ServicesRoute
+  DivisionsSlugRoute: typeof DivisionsSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -155,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/artists'
       fullPath: '/artists'
       preLoaderRoute: typeof ArtistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking': {
+      id: '/booking'
+      path: '/booking'
+      fullPath: '/booking'
+      preLoaderRoute: typeof BookingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -192,6 +238,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/divisions_/$slug': {
+      id: '/divisions_/$slug'
+      path: '/divisions/$slug'
+      fullPath: '/divisions/$slug'
+      preLoaderRoute: typeof DivisionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/$slug': {
+      id: '/services_/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -199,11 +259,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ArtistsRoute: ArtistsRoute,
+  BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
   DivisionsRoute: DivisionsRoute,
   MediaRoute: MediaRoute,
   NewsRoute: NewsRoute,
   ServicesRoute: ServicesRoute,
+  DivisionsSlugRoute: DivisionsSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

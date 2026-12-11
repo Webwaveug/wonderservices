@@ -35,7 +35,7 @@ function Contact() {
           </div>
           <label className="grid gap-1 text-sm">Service
             <select className={input} value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })}>
-              {["Music Promotion", "Artist Management", "Events Management", "Stage & Production", "Wonder Fashion / Merch", "Tours & Travel", "Commercial Cleaning", "Buy Music"].map((s) => <option key={s}>{s}</option>)}
+              {["Music Promotion", "Artist Management", "Events Management", "Stage Management", "Tours & Travel", "Commercial Cleaning", "Garment Design & Branding", "Product Promotion", "Buy Music"].map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
           <label className="grid gap-1 text-sm">Message<textarea required rows={6} className={input} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} /></label>

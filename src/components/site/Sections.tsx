@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Building2, Mic2, Music, Plane, Shirt, Sparkles, Speaker, ShoppingBag, Youtube, Check } from "lucide-react";
+import { ArrowRight, Building2, Megaphone, Mic2, Music, Plane, Shirt, Sparkles, Speaker, ShoppingBag, Youtube, Check } from "lucide-react";
 import { EMAIL, services, songs, thumb, watchUrl, YOUTUBE_CHANNEL } from "@/lib/site-data";
 import { SectionTitle } from "./PageHero";
 import tee from "@/assets/tee.jpg.asset.json";
@@ -7,26 +7,33 @@ import hoodie from "@/assets/hoodie.jpg.asset.json";
 import cap from "@/assets/cap.jpg.asset.json";
 import tote from "@/assets/tote.jpg.asset.json";
 
-const icons = { Music, Mic2, Sparkles, Speaker, Shirt, Plane, Building2 };
+const icons = { Music, Mic2, Sparkles, Speaker, Shirt, Plane, Building2, Megaphone };
 
 export function ServiceCards() {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {services.map((s) => {
-        const Icon = icons[s.icon];
+      {services.map((service) => {
+        const Icon = icons[service.icon];
         return (
-          <article key={s.title} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/50">
-            <div className="absolute inset-x-0 top-0 h-1 bg-brand-gradient opacity-0 transition-opacity group-hover:opacity-100" />
-            <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient text-primary-foreground"><Icon className="h-6 w-6" /></span>
-            <h3 className="mt-5 text-3xl">{s.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
-            <ul className="mt-4 space-y-1 text-sm">
-              {s.points.map((p) => <li key={p} className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" />{p}</li>)}
-            </ul>
+          <article key={service.slug} className="group relative overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50">
+            <div className="aspect-[16/9] overflow-hidden">
+              <img src={service.image} alt="" loading="lazy" className="h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100" />
+            </div>
+            <div className="p-6">
+              <span className="-mt-12 relative grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient text-primary-foreground"><Icon className="h-6 w-6" /></span>
+              <h3 className="mt-5 text-3xl">{service.name}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{service.text}</p>
+              <ul className="mt-4 space-y-1 text-sm">
+                {service.points.slice(0, 3).map((point) => <li key={point} className="flex items-center gap-2"><Check className="h-4 w-4 text-accent" />{point}</li>)}
+              </ul>
+              <Link to="/services/$slug" params={{ slug: service.slug }} className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary">
+                Explore service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </article>
         );
       })}
-      <Link to="/contact" className="grid place-items-center rounded-2xl bg-brand-gradient p-6 text-center text-primary-foreground">
+      <Link to="/contact" className="grid min-h-64 place-items-center rounded-2xl bg-brand-gradient p-6 text-center text-primary-foreground">
         <span><span className="block font-display text-4xl">Start a project</span><span className="text-sm font-semibold">Talk to our team →</span></span>
       </Link>
     </div>
@@ -78,10 +85,10 @@ export function BuyMusicSection() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {picks.map((s) => (
-              <a key={s.id} href={watchUrl(s.id)} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-xl border border-border">
-                <div className="aspect-square overflow-hidden"><img src={thumb(s.id)} alt={`${s.title} cover`} loading="lazy" className="h-full w-full scale-[1.34] object-cover" /></div>
-                <p className="truncate p-3 font-display text-xl">{s.title}</p>
+            {picks.map((song) => (
+              <a key={song.id} href={watchUrl(song.id)} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-xl border border-border">
+                <div className="aspect-[3/2] overflow-hidden bg-muted"><img src={song.poster ?? thumb(song.id)} alt={`${song.title} cover`} loading="lazy" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105" /></div>
+                <p className="truncate p-3 font-display text-xl">{song.title}</p>
               </a>
             ))}
           </div>
