@@ -25,7 +25,7 @@ function DropdownLinks({ parent, onClick }: { parent: "/divisions" | "/services"
           to={parent === "/divisions" ? "/divisions/$slug" : "/services/$slug"}
           params={{ slug: item.slug }}
           onClick={onClick}
-          className="group/drop flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          className="group/drop flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-bold capitalize text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         >
           <ArrowRight className="h-3.5 w-3.5 -translate-x-1 text-primary opacity-0 transition-all group-hover/drop:translate-x-0 group-hover/drop:opacity-100" />
           {item.name}

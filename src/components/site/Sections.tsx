@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, Megaphone, Mic2, Music, Plane, Shirt, Sparkles, Speaker, ShoppingBag, Youtube, Check } from "lucide-react";
-import { EMAIL, services, songs, thumb, watchUrl, YOUTUBE_CHANNEL } from "@/lib/site-data";
+const EBAY = "https://www.ebay.com/usr/osste-12?mkcid=16&mkevt=1&mkrid=711-127632-2357-0&ssspo=Dv2POlvZRp-&sssrc=4675625&ssuid=Dv2POlvZRp-&stype=1&widget_ver=artemis&media=COPY";
+const AMAZON_MUSIC = "https://music.amazon.com/artists/B08CCKFH2H?ref=dm_sh_ESwaMccVx1olCUWClRp6e96Uk";
+import { services, songs, thumb, watchUrl, YOUTUBE_CHANNEL } from "@/lib/site-data";
 import { SectionTitle } from "./PageHero";
 import tee from "@/assets/tee.jpg.asset.json";
 import hoodie from "@/assets/hoodie.jpg.asset.json";
@@ -54,10 +56,15 @@ export function MerchSection() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {merch.map((m) => (
           <article key={m.name} className="group overflow-hidden rounded-2xl border border-border bg-card">
-            <div className="aspect-square overflow-hidden"><img src={m.img} alt={m.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+            <div className="relative aspect-square overflow-hidden">
+              <img src={m.img} alt={m.name} loading="lazy" className="merch-colorway h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="pointer-events-none absolute bottom-3 left-3 flex gap-1.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
+                {["bg-black", "bg-white", "bg-red-600"].map((c) => <span key={c} className={`h-4 w-4 rounded-full border border-border ${c}`} />)}
+              </div>
+            </div>
             <div className="flex items-center justify-between gap-3 p-5">
               <div className="min-w-0"><h3 className="truncate text-2xl">{m.name}</h3><p className="font-semibold text-primary">{m.price}</p></div>
-              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Merch order: " + m.name)}`} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-gradient px-4 py-2 text-sm font-semibold text-primary-foreground">
+              <a href={EBAY} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-gradient px-4 py-2 text-sm font-semibold text-primary-foreground">
                 <ShoppingBag className="h-4 w-4" /> Order
               </a>
             </div>
@@ -80,7 +87,7 @@ export function BuyMusicSection() {
             <h2 className="mt-2 text-6xl md:text-7xl">Buy <span className="text-brand-gradient">Wonder Music</span></h2>
             <p className="mt-4 text-muted-foreground">Every stream, download and purchase helps Stviez and the Wonder Music family keep creating. Get the songs, subscribe on YouTube and share with your people.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Buy Wonder Music")}`} className="rounded-full bg-brand-gradient px-6 py-3 font-semibold text-primary-foreground glow-brand">Buy music</a>
+              <a href={AMAZON_MUSIC} target="_blank" rel="noreferrer" className="rounded-full bg-brand-gradient px-6 py-3 font-semibold text-primary-foreground glow-brand">Buy music</a>
               <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-semibold hover:border-primary"><Youtube className="h-5 w-5" /> Subscribe</a>
             </div>
           </div>

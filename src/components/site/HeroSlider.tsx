@@ -40,10 +40,11 @@ export function HeroSlider() {
           </div>
         </div>
         <div className="mx-auto w-full max-w-2xl">
-          <div key={s.id} className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-border bg-card glow-brand animate-in fade-in zoom-in-95 duration-700">
+          <a href={watchUrl(s.id)} target="_blank" rel="noreferrer" aria-label={`Listen to ${s.title} on YouTube`} key={s.id} className="group relative block aspect-[3/2] overflow-hidden rounded-2xl border border-border bg-card glow-brand animate-in fade-in zoom-in-95 duration-700">
             <img src={poster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-xl" />
-            <img src={poster} alt={`${s.title} official artwork`} className="relative h-full w-full object-contain" fetchPriority="high" />
-          </div>
+            <img src={poster} alt={`${s.title} official artwork`} className="relative h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" fetchPriority="high" />
+            <span className="absolute inset-0 grid place-items-center bg-background/40 opacity-0 transition-opacity group-hover:opacity-100"><span className="grid h-16 w-16 place-items-center rounded-full bg-brand-gradient text-primary-foreground"><Play className="h-7 w-7 fill-current" /></span></span>
+          </a>
         </div>
       </div>
       <div className="relative mx-auto flex max-w-7xl items-center gap-3 px-4 pb-8">

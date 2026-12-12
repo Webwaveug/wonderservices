@@ -108,3 +108,22 @@ export const news = [
   { date: "Collab", title: "Stviez & Didi: Keep Moving and Sure", text: "Two collaborations with Didi that keep the energy high. Both official videos are available now.", id: "t6sVzOkJ_mQ" },
   { date: "Video", title: "Bwotyo with Amara", text: "Stviez teams up with Amara on Bwotyo, a feel-good release with a vibrant official video.", id: "DG2zNTfXtbo" },
 ];
+
+export const articles = [
+  { slug: "music-promotion", date: "Insights", title: "Why a great song needs a great release plan", paragraphs: [
+    "Uploading a track is only the first step. A successful release is planned weeks ahead, with artwork, a premiere date and a clear message ready before the song goes live.",
+    "Our music promotion team connects artists with radio presenters, TV shows, bloggers and media houses across Uganda and East Africa, so a new song reaches listeners where they already are.",
+    "We also track what happens after release — streams, shares and audience response — and adjust the campaign so momentum keeps building instead of fading after week one." ] },
+  { slug: "artist-management", date: "Artists", title: "What artist management really does for your career", paragraphs: [
+    "Talent opens the door, but structure keeps it open. Artist management gives musicians a team that handles bookings, contracts, scheduling and brand partnerships.",
+    "At Wonder Services we help artists shape a consistent image, plan releases around the right moments and build lasting relationships with promoters and media.",
+    "That leaves the artist free to do what matters most: write, record and perform at their best." ] },
+  { slug: "events-management", date: "Events", title: "Behind the scenes of an unforgettable event", paragraphs: [
+    "Every great show starts long before the lights go up. Venue, permits, sound, staging, security and guest flow all need careful coordination.",
+    "Our events and stage management teams work together so concerts, launches and private functions run on time and feel effortless to the audience.",
+    "From the first planning call to the final song, one team owns the details — so you can enjoy the night." ] },
+  { slug: "garment-design-branding", date: "Fashion", title: "Wear your brand: custom garments that tell a story", paragraphs: [
+    "Merchandise is more than a T-shirt — it is how fans and customers carry your brand into the world.",
+    "Through Royce Khan Garments, we design and produce tees, hoodies, caps and uniforms for artists, businesses, schools and events, with quality printing and dependable delivery.",
+    "Whether you need fifty pieces for a launch or a full uniform order, we guide you from design idea to finished product." ] },
+];
