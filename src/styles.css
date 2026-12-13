@@ -128,12 +128,19 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.02em; }
 }
 
-/* Merch hover: fade through black, white and red colorways */
-@keyframes merch-colorway {
-  0%, 25% { filter: grayscale(1) brightness(0.45) contrast(1.2); }
-  33%, 58% { filter: grayscale(1) brightness(1.7) contrast(0.9); }
-  66%, 92% { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.85); }
-  100% { filter: grayscale(1) brightness(0.45) contrast(1.2); }
+/* Crossfade product photographs, never tint or scale their backgrounds. */
+@keyframes merch-white {
+  0%, 10%, 55%, 100% { opacity: 0; }
+  25%, 40% { opacity: 1; }
 }
-.group:hover .merch-colorway { animation: merch-colorway 4.5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .group:hover .merch-colorway { animation: none; } }
+@keyframes merch-red {
+  0%, 40%, 100% { opacity: 0; }
+  55%, 75% { opacity: 1; }
+  90% { opacity: 0; }
+}
+.merch-product:is(:hover, :focus-within) .merch-variant-white { animation: merch-white 6s ease-in-out infinite; }
+.merch-product:is(:hover, :focus-within) .merch-variant-red { animation: merch-red 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .merch-product:is(:hover, :focus-within) .merch-variant { animation: none; }
+  .merch-product:is(:hover, :focus-within) .merch-variant-white { opacity: 1; }
+}

@@ -33,3 +33,4 @@ use the editor.
 - Site content (songs, services, divisions, news) lives in src/lib/site-data.ts; pages read from it so copy changes happen in one place.
 - Square posters use YouTube hqdefault thumbnails scaled 1.34x to crop the letterbox bars until real square artwork is supplied.
 - Contact form and merch/music "Order" buttons open an email to support@wonderservices.co (no backend yet).
+- Merchandise colour previews crossfade separate product photographs without whole-image filters or zoom, so the studio backgrounds stay visually stationary.

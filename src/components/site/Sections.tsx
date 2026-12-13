@@ -8,6 +8,14 @@ import tee from "@/assets/tee.jpg.asset.json";
 import hoodie from "@/assets/hoodie.jpg.asset.json";
 import cap from "@/assets/cap.jpg.asset.json";
 import tote from "@/assets/tote.jpg.asset.json";
+import teeWhite from "@/assets/tee-white.jpg.asset.json";
+import teeRed from "@/assets/tee-red.jpg.asset.json";
+import hoodieWhite from "@/assets/hoodie-white.jpg.asset.json";
+import hoodieRed from "@/assets/hoodie-red.jpg.asset.json";
+import capWhite from "@/assets/cap-white.jpg.asset.json";
+import capRed from "@/assets/cap-red.jpg.asset.json";
+import toteWhite from "@/assets/tote-white.jpg.asset.json";
+import toteRed from "@/assets/tote-red.jpg.asset.json";
 
 const icons = { Music, Mic2, Sparkles, Speaker, Shirt, Plane, Building2, Megaphone };
 
@@ -43,10 +51,10 @@ export function ServiceCards() {
 }
 
 const merch = [
-  { name: "Wonder Music Tee", price: "$30", img: tee.url },
-  { name: "Next Level Hoodie", price: "$60", img: hoodie.url },
-  { name: "Crown Snapback", price: "$25", img: cap.url },
-  { name: "Wonder Tote Bag", price: "$20", img: tote.url },
+  { name: "Wonder Music Tee", price: "$30", img: tee.url, white: teeWhite.url, red: teeRed.url },
+  { name: "Next Level Hoodie", price: "$60", img: hoodie.url, white: hoodieWhite.url, red: hoodieRed.url },
+  { name: "Crown Snapback", price: "$25", img: cap.url, white: capWhite.url, red: capRed.url },
+  { name: "Wonder Tote Bag", price: "$20", img: tote.url, white: toteWhite.url, red: toteRed.url },
 ];
 
 export function MerchSection() {
@@ -55,11 +63,13 @@ export function MerchSection() {
       <SectionTitle eyebrow="Royce Khan Garments" title="Official Merchandise" text="Wear the crown. Official Wonder Music merch, designed and printed by our fashion division." />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {merch.map((m) => (
-          <article key={m.name} className="group overflow-hidden rounded-2xl border border-border bg-card">
+          <article key={m.name} className="group merch-product overflow-hidden rounded-2xl border border-border bg-card">
             <div className="relative aspect-square overflow-hidden">
-              <img src={m.img} alt={m.name} loading="lazy" className="merch-colorway h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img src={m.img} alt={`${m.name} in black`} loading="lazy" className="h-full w-full object-cover" />
+              <img src={m.white} alt={`${m.name} in white`} loading="lazy" className="merch-variant merch-variant-white absolute inset-0 h-full w-full object-cover opacity-0" />
+              <img src={m.red} alt={`${m.name} in red`} loading="lazy" className="merch-variant merch-variant-red absolute inset-0 h-full w-full object-cover opacity-0" />
               <div className="pointer-events-none absolute bottom-3 left-3 flex gap-1.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
-                {["bg-black", "bg-white", "bg-red-600"].map((c) => <span key={c} className={`h-4 w-4 rounded-full border border-border ${c}`} />)}
+                {["bg-background", "bg-foreground", "bg-brand-red"].map((c) => <span key={c} className={`h-4 w-4 rounded-full border border-border ${c}`} />)}
               </div>
             </div>
             <div className="flex items-center justify-between gap-3 p-5">
