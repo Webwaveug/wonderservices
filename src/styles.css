@@ -138,9 +138,6 @@
   55%, 75% { opacity: 1; }
   90% { opacity: 0; }
 }
-.merch-product:is(:hover, :focus-within) .merch-variant-white { animation: merch-white 6s ease-in-out infinite; }
-.merch-product:is(:hover, :focus-within) .merch-variant-red { animation: merch-red 6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .merch-product:is(:hover, :focus-within) .merch-variant { animation: none; }
-  .merch-product:is(:hover, :focus-within) .merch-variant-white { opacity: 1; }
-}
+.merch-variant-white { animation: merch-white 6s ease-in-out infinite paused; }
+.merch-variant-red { animation: merch-red 6s ease-in-out infinite paused; }
+[data-merch-playing="true"] .merch-variant { animation-play-state: running; }

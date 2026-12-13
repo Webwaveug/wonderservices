@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, Building2, Megaphone, Mic2, Music, Plane, Shirt, Sparkles, Speaker, ShoppingBag, Youtube, Check } from "lucide-react";
 const EBAY = "https://www.ebay.com/usr/osste-12?mkcid=16&mkevt=1&mkrid=711-127632-2357-0&ssspo=Dv2POlvZRp-&sssrc=4675625&ssuid=Dv2POlvZRp-&stype=1&widget_ver=artemis&media=COPY";
 const AMAZON_MUSIC = "https://music.amazon.com/artists/B08CCKFH2H?ref=dm_sh_ESwaMccVx1olCUWClRp6e96Uk";
@@ -58,9 +59,20 @@ const merch = [
 ];
 
 export function MerchSection() {
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlaying(!preference.matches);
+    const updatePreference = () => setPlaying(!preference.matches);
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20">
+    <section data-merch-playing={playing} className="mx-auto max-w-7xl px-4 py-20">
       <SectionTitle eyebrow="Royce Khan Garments" title="Official Merchandise" text="Wear the crown. Official Wonder Music merch, designed and printed by our fashion division." />
+      <button type="button" onClick={() => setPlaying((value) => !value)} className="mb-6 rounded-full border border-border px-5 py-2 text-sm font-semibold hover:border-primary">
+        {playing ? "Pause colour previews" : "Play colour previews"}
+      </button>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {merch.map((m) => (
           <article key={m.name} className="group merch-product overflow-hidden rounded-2xl border border-border bg-card">
@@ -68,7 +80,7 @@ export function MerchSection() {
               <img src={m.img} alt={`${m.name} in black`} loading="lazy" className="h-full w-full object-cover" />
               <img src={m.white} alt={`${m.name} in white`} loading="lazy" className="merch-variant merch-variant-white absolute inset-0 h-full w-full object-cover opacity-0" />
               <img src={m.red} alt={`${m.name} in red`} loading="lazy" className="merch-variant merch-variant-red absolute inset-0 h-full w-full object-cover opacity-0" />
-              <div className="pointer-events-none absolute bottom-3 left-3 flex gap-1.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
+              <div className="pointer-events-none absolute bottom-3 left-3 flex gap-1.5" aria-hidden>
                 {["bg-background", "bg-foreground", "bg-brand-red"].map((c) => <span key={c} className={`h-4 w-4 rounded-full border border-border ${c}`} />)}
               </div>
             </div>
