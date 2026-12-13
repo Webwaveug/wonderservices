@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { values } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
-import founder from "@/assets/steven-osito.jpeg.asset.json";
-import aboutWonder from "@/assets/about-wonder.jpeg.asset.json";
+import founder from "@/assets/steven-osito.jpeg";
+import aboutWonder from "@/assets/about-wonder.jpeg";
 
 export const Route = createFileRoute("/about")({
   head: () => seo("About Us", "Wonder Services Limited is a music-led creative, multi-service company headquartered in Hawthorne, California."),
@@ -23,7 +23,7 @@ function About() {
     <>
       <PageHero eyebrow="About Us" title="Creativity meets professionalism." text="A creative services company built around the power of music, entertainment and professional service." />
       <div className="mx-auto max-w-7xl px-4 pt-16">
-        <img src={aboutWonder.url} alt="Steven Osito and a collaborator at Mix Recording Studio" className="aspect-[3/2] w-full rounded-3xl border border-border object-cover" />
+        <img src={aboutWonder} alt="Steven Osito and a collaborator at Mix Recording Studio" className="aspect-[3/2] w-full rounded-3xl border border-border object-cover" />
       </div>
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 lg:grid-cols-2">
         <div className="space-y-4 text-muted-foreground">
@@ -44,7 +44,7 @@ function About() {
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
-        <img src={founder.url} alt="Wonder Services founder Steven Osito, known as Stviez" loading="lazy" className="aspect-[3/2] w-full rounded-3xl border border-border object-cover" />
+        <img src={founder} alt="Wonder Services founder Steven Osito, known as Stviez" loading="lazy" className="aspect-[3/2] w-full rounded-3xl border border-border object-cover" />
         <div>
           <SectionTitle eyebrow="Our Founder" title="Steven Osito (Stviez)" />
           <div className="space-y-4 text-muted-foreground">

@@ -5,18 +5,18 @@ const EBAY = "https://www.ebay.com/usr/osste-12?mkcid=16&mkevt=1&mkrid=711-12763
 const AMAZON_MUSIC = "https://music.amazon.com/artists/B08CCKFH2H?ref=dm_sh_ESwaMccVx1olCUWClRp6e96Uk";
 import { services, songs, thumb, watchUrl, YOUTUBE_CHANNEL } from "@/lib/site-data";
 import { SectionTitle } from "./PageHero";
-import tee from "@/assets/tee.jpg.asset.json";
-import hoodie from "@/assets/hoodie.jpg.asset.json";
-import cap from "@/assets/cap.jpg.asset.json";
-import tote from "@/assets/tote.jpg.asset.json";
-import teeWhite from "@/assets/tee-white.jpg.asset.json";
-import teeRed from "@/assets/tee-red.jpg.asset.json";
-import hoodieWhite from "@/assets/hoodie-white.jpg.asset.json";
-import hoodieRed from "@/assets/hoodie-red.jpg.asset.json";
-import capWhite from "@/assets/cap-white.jpg.asset.json";
-import capRed from "@/assets/cap-red.jpg.asset.json";
-import toteWhite from "@/assets/tote-white.jpg.asset.json";
-import toteRed from "@/assets/tote-red.jpg.asset.json";
+import tee from "@/assets/tee.jpg";
+import hoodie from "@/assets/hoodie.jpg";
+import cap from "@/assets/cap.jpg";
+import tote from "@/assets/tote.jpg";
+import teeWhite from "@/assets/tee-white.jpg";
+import teeRed from "@/assets/tee-red.jpg";
+import hoodieWhite from "@/assets/hoodie-white.jpg";
+import hoodieRed from "@/assets/hoodie-red.jpg";
+import capWhite from "@/assets/cap-white.jpg";
+import capRed from "@/assets/cap-red.jpg";
+import toteWhite from "@/assets/tote-white.jpg";
+import toteRed from "@/assets/tote-red.jpg";
 
 const icons = { Music, Mic2, Sparkles, Speaker, Shirt, Plane, Building2, Megaphone };
 
@@ -52,10 +52,10 @@ export function ServiceCards() {
 }
 
 const merch = [
-  { name: "Wonder Music Tee", price: "$30", img: tee.url, white: teeWhite.url, red: teeRed.url },
-  { name: "Next Level Hoodie", price: "$60", img: hoodie.url, white: hoodieWhite.url, red: hoodieRed.url },
-  { name: "Crown Snapback", price: "$25", img: cap.url, white: capWhite.url, red: capRed.url },
-  { name: "Wonder Tote Bag", price: "$20", img: tote.url, white: toteWhite.url, red: toteRed.url },
+  { name: "Wonder Music Tee", price: "$30", img: tee, white: teeWhite, red: teeRed },
+  { name: "Next Level Hoodie", price: "$60", img: hoodie, white: hoodieWhite, red: hoodieRed },
+  { name: "Crown Snapback", price: "$25", img: cap, white: capWhite, red: capRed },
+  { name: "Wonder Tote Bag", price: "$20", img: tote, white: toteWhite, red: toteRed },
 ];
 
 export function MerchSection() {

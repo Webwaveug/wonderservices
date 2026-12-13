@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import logo from "@/assets/wonder-music-logo.png.asset.json";
+import logo from "@/assets/wonder-music-logo.png";
 import { divisions, services } from "@/lib/site-data";
 
 export const navItems = [
@@ -44,7 +44,7 @@ export function Header() {
       <div className="h-0.5 bg-brand-gradient" />
       <div className="mx-auto grid h-20 max-w-[1500px] grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[auto_1fr_auto]">
         <Link to="/" className="flex shrink-0 items-center gap-2 justify-self-start" aria-label="Wonder Services home">
-          <img src={logo.url} alt="Wonder Music logo" className="h-12 w-auto" />
+          <img src={logo} alt="Wonder Music logo" className="h-12 w-auto" />
           <span className="hidden font-display text-lg uppercase leading-none tracking-wider xl:block">
             Wonder<br /><span className="text-xs text-muted-foreground">Services Limited</span>
           </span>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/wonder-music-logo.png.asset.json";
+import logo from "@/assets/wonder-music-logo.png";
 import { navItems } from "./Header";
 import { ADDRESS, EMAIL, YOUTUBE_CHANNEL } from "@/lib/site-data";
 
@@ -9,7 +9,7 @@ export function Footer() {
       <div className="h-1 bg-brand-gradient" />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <img src={logo.url} alt="Wonder Music logo" className="h-20 w-auto" loading="lazy" />
+          <img src={logo} alt="Wonder Music logo" className="h-20 w-auto" loading="lazy" />
           <p className="mt-4 text-sm text-muted-foreground">Creativity. Professionalism. Excellence. A music-led creative services company.</p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">

@@ -3,7 +3,7 @@ import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { VideoGrid } from "@/components/site/VideoGrid";
 import { songs } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
-import founder from "@/assets/steven-osito.jpeg.asset.json";
+import founder from "@/assets/steven-osito.jpeg";
 
 export const Route = createFileRoute("/artists")({
   head: () => seo("Our Artists", "Meet Stviez Osito and the Wonder Music family of artists."),
@@ -17,7 +17,7 @@ function Artists() {
     <>
       <PageHero eyebrow="Our Artists" title="The Wonder Music family." text="Elevating artists, amplifying talent and bringing music to life." />
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
-        <img src={founder.url} alt="Stviez Osito in the recording studio" loading="lazy" className="aspect-[3/2] w-full rounded-3xl border border-border object-cover" />
+        <img src={founder} alt="Stviez Osito in the recording studio" loading="lazy" className="aspect-[3/2] w-full rounded-3xl border border-border object-cover" />
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Lead Artist & Founder</p>
           <h2 className="mt-2 text-7xl text-brand-gradient">Stviez Osito</h2>
