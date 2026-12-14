@@ -7,4 +7,4 @@
 - [x] Add the Booking page and navigation button.
 - [x] Verify all routes, dropdowns, slider artwork and booking flow in the browser.
 - [x] Switch the site to real image files inside the project instead of hosted CDN links.
-- [ ] Deliver a downloadable package (ZIP) of the site with all images included.
+- [x] Deliver a downloadable package (ZIP) of the site with all images included.

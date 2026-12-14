@@ -69,11 +69,20 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+The complete source includes all 31 project images in `src/assets`. Image imports use these files directly, so they do not depend on Lovable's image hosting. Keep this folder when uploading the source to GitHub.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+### Run the downloaded website locally
+
+1. Extract the ZIP into a folder (do not run it inside the ZIP).
+2. Install a current Node.js LTS release and [Bun](https://bun.sh).
+3. Open a terminal in the extracted folder containing `package.json`.
+4. Run `bun install`, then `bun run dev`.
+5. Open the local address printed in the terminal. Do not double-click an HTML file: this is a React/TanStack Start application and needs its development server.
+
+To check the production build, run `bun run build`. To run the tests, run `bun run test`.
+
+### GitHub and hosting
+
+Upload the source folders, configuration files, `package.json`, `bun.lock`, and **all of `src/assets`** to your GitHub repository. Do not upload `node_modules`, build caches, or `.git` from another repository. GitHub stores the source; uploading files alone does not run the website. GitHub Pages cannot directly run this server-rendered application. Use hosting that supports TanStack Start and the project's Cloudflare/Nitro deployment target.
+
+The logos, artwork, product photos, and service photos are included locally. YouTube videos and fallback YouTube thumbnails, Google Fonts, and external shopping/music links still need an internet connection. The package does not include YouTube video files or audio recordings.
