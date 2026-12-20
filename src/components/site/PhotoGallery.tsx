@@ -8,6 +8,13 @@ import eventPortrait from "@/assets/stviez-event-portrait.jpeg";
 import loketoCover from "@/assets/loketo-cover-art.jpeg";
 import sureCover from "@/assets/sure-cover-art.jpg";
 import whispersTracklist from "@/assets/whispers-ep-tracklist.jpeg";
+import denimPortrait from "@/assets/stviez-denim-portrait.jpeg";
+import artworkPortrait from "@/assets/stviez-artwork-portrait.jpeg";
+import casualPortrait from "@/assets/stviez-casual-portrait.jpg";
+import outdoorPortrait from "@/assets/stviez-outdoor-fashion-portrait.jpeg";
+import outdoorPose from "@/assets/stviez-outdoor-fashion-pose.jpeg";
+import patchworkFashion from "@/assets/stviez-patchwork-fashion.jpeg";
+import armsOpen from "@/assets/stviez-outdoor-arms-open.jpeg";
 
 const galleryImages = [
   { src: studioSession, alt: "Stviez with a collaborator during a studio session", width: 1362, height: 908 },
@@ -20,6 +27,13 @@ const galleryImages = [
   { src: loketoCover, alt: "Loketo by Stviez cover artwork", width: 1600, height: 1600 },
   { src: sureCover, alt: "Sure by Didi and Stviez cover artwork", width: 768, height: 768 },
   { src: whispersTracklist, alt: "Whispers EP by Stviez tracklist artwork", width: 1920, height: 1920 },
+  { src: denimPortrait, alt: "Stviez wearing denim in a hallway", width: 1440, height: 1920 },
+  { src: artworkPortrait, alt: "Stviez in a burgundy sweatshirt beside colourful artwork", width: 1041, height: 1388 },
+  { src: casualPortrait, alt: "Stviez posing in a burgundy sweatshirt", width: 702, height: 936 },
+  { src: outdoorPortrait, alt: "Stviez outdoors in a white sleeveless shirt and patchwork trousers", width: 1200, height: 1600 },
+  { src: outdoorPose, alt: "Stviez posing outdoors with one hand raised", width: 1200, height: 1600 },
+  { src: patchworkFashion, alt: "Stviez looking down at his patchwork fashion outfit", width: 1200, height: 1600 },
+  { src: armsOpen, alt: "Stviez outdoors with his arms outstretched", width: 1200, height: 1600 },
 ];
 
 export function PhotoGallery() {
