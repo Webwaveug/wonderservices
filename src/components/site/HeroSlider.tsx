@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { songs, thumb, watchUrl } from "@/lib/site-data";
+import { ARTIST_LANGUAGES, songs, thumb, watchUrl } from "@/lib/site-data";
 import { Link } from "@tanstack/react-router";
 
 const slides = songs.slice(0, 6);
@@ -31,7 +31,7 @@ export function HeroSlider() {
             <span className="text-brand-gradient">{s.title}</span>
           </h1>
           <p className="mt-3 font-display text-3xl tracking-wide text-muted-foreground">{s.artist}</p>
-          <p className="mt-5 max-w-lg text-muted-foreground">Fresh music from Wonder Music — sounds from Uganda and East Africa in Luganda and Kiswahili, taken to the next level.</p>
+          <p className="mt-5 max-w-lg text-muted-foreground">Fresh music from Wonder Music — Stviez Osito sings in {ARTIST_LANGUAGES}, taking his sound to the next level.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={watchUrl(s.id)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-3 font-semibold text-primary-foreground glow-brand">
               <Play className="h-4 w-4 fill-current" /> Listen now

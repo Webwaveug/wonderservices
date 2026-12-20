@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
-import { values } from "@/lib/site-data";
+import { ARTIST_LANGUAGES, values } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
 import founder from "@/assets/steven-osito.jpeg";
 import aboutWonder from "@/assets/about-wonder.jpeg";
@@ -48,7 +48,7 @@ function About() {
         <div>
           <SectionTitle eyebrow="Our Founder" title="Steven Osito (Stviez)" />
           <div className="space-y-4 text-muted-foreground">
-            <p>Wonder Services was founded by Mr. Steven Osito, known professionally as Stviez, a Ugandan musician based in the United States. He performs and creates music in Luganda and Kiswahili, connecting with audiences through familiar languages and cultural expression.</p>
+            <p>Wonder Services was founded by Mr. Steven Osito, known professionally as Stviez, a Ugandan musician based in the United States. He sings in {ARTIST_LANGUAGES}, connecting with audiences through language and cultural expression.</p>
             <p>His music journey has given him an understanding of the creative process, artist identity, audience engagement, music promotion and the practical demands of the entertainment industry.</p>
             <p>The founder's creative work and the company's services share one purpose: to give talent, ideas and brands the support they need to be seen, heard and experienced.</p>
           </div>

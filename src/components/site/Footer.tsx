@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/wonder-music-logo.png";
 import { navItems } from "./Header";
-import { ADDRESS, EMAIL, YOUTUBE_CHANNEL } from "@/lib/site-data";
+import { ADDRESS, EMAIL, SECONDARY_EMAIL, WEBSITE, WEBSITE_URL, WHATSAPP_NUMBER, WHATSAPP_URL, YOUTUBE_CHANNEL } from "@/lib/site-data";
 
 export function Footer() {
   return (
@@ -19,6 +19,9 @@ export function Footer() {
           <p className="font-display text-xl text-foreground">Head Office</p>
           <p>{ADDRESS}</p>
           <a href={`mailto:${EMAIL}`} className="block hover:text-primary">{EMAIL}</a>
+          <a href={`mailto:${SECONDARY_EMAIL}`} className="block hover:text-primary">{SECONDARY_EMAIL}</a>
+          <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer" className="block hover:text-primary">{WEBSITE}</a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="block hover:text-primary">WhatsApp: {WHATSAPP_NUMBER}</a>
           <a href={YOUTUBE_CHANNEL} target="_blank" rel="noreferrer" className="block hover:text-primary">YouTube: Stviez Osito</a>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { VideoGrid } from "@/components/site/VideoGrid";
-import { songs } from "@/lib/site-data";
+import { ARTIST_LANGUAGES, songs } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
 import founder from "@/assets/steven-osito.jpeg";
 
@@ -21,7 +21,7 @@ function Artists() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Lead Artist & Founder</p>
           <h2 className="mt-2 text-7xl text-brand-gradient">Stviez Osito</h2>
-          <p className="mt-4 text-muted-foreground">A Ugandan musician based in the United States, Stviez creates music in Luganda and Kiswahili that communicates emotion and meaning, resonating with audiences in Uganda and across East Africa.</p>
+          <p className="mt-4 text-muted-foreground">A Ugandan musician based in the United States, Stviez sings in {ARTIST_LANGUAGES}. His music communicates emotion and meaning, resonating with audiences in Uganda, East Africa and beyond.</p>
           <h3 className="mt-8 text-3xl">Featured collaborators</h3>
           <div className="mt-3 flex flex-wrap gap-2">{collaborators.map((c) => <span key={c} className="rounded-full border border-border px-4 py-1.5">{c}</span>)}</div>
         </div>

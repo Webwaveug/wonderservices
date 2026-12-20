@@ -31,7 +31,13 @@ export const songs: Song[] = [
 export const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/results?search_query=Stviez+Osito";
-export const EMAIL = "support@wonderservices.co";
+export const ARTIST_LANGUAGES = "English, Swahili, Luganda and Spanish";
+export const EMAIL = "support@wonderservices.us";
+export const SECONDARY_EMAIL = "wonderservices2@gmail.com";
+export const WEBSITE = "www.wonderservices.us";
+export const WEBSITE_URL = "https://www.wonderservices.us";
+export const WHATSAPP_NUMBER = "+14244819434";
+export const WHATSAPP_URL = "https://wa.me/14244819434";
 export const ADDRESS = "13805 Lemoli Ave, Apt 35, Hawthorne, CA 90250, USA";
 
 export type Offering = {
@@ -104,7 +110,7 @@ export const values = [
 
 export const news = [
   { date: "Latest", title: "Mubukadde out now", text: "Stviez Osito's newest single Mubukadde is streaming now on YouTube. Watch the official video and share it with your people.", id: "cSnj9Jhmjh0" },
-  { date: "Album", title: "Kebatugase — the full collection", text: "Listen to Kebatugase and the full album playlist from Stviez Osito, sung in Luganda and Kiswahili.", id: "FeY7pwafvNY" },
+  { date: "Album", title: "Kebatugase — the full collection", text: `Listen to Kebatugase and the full album playlist from Stviez Osito, an artist who sings in ${ARTIST_LANGUAGES}.`, id: "FeY7pwafvNY" },
   { date: "Collab", title: "Stviez & Didi: Keep Moving and Sure", text: "Two collaborations with Didi that keep the energy high. Both official videos are available now.", id: "t6sVzOkJ_mQ" },
   { date: "Video", title: "Bwotyo with Amara", text: "Stviez teams up with Amara on Bwotyo, a feel-good release with a vibrant official video.", id: "DG2zNTfXtbo" },
 ];

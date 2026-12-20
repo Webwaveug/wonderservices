@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, Globe } from "lucide-react";
+import { Mail, MapPin, Globe, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
-import { ADDRESS, EMAIL } from "@/lib/site-data";
+import { ADDRESS, EMAIL, SECONDARY_EMAIL, WEBSITE, WEBSITE_URL, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
@@ -23,9 +23,14 @@ function Contact() {
       <PageHero eyebrow="Contact Us" title="Let's move your idea forward." text="Tell us about your release, event, garment order or service need." />
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="space-y-4">
-          {[[MapPin, "Head Office", ADDRESS], [Mail, "Email", EMAIL], [Globe, "Website", "www.wonderservices.co"]].map(([Icon, t, v]) => {
-            const I = Icon as typeof Mail;
-            return <div key={t as string} className="flex gap-4 rounded-xl border border-border bg-card p-5"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-gradient text-primary-foreground"><I className="h-5 w-5" /></span><div className="min-w-0"><p className="font-display text-xl">{t as string}</p><p className="break-words text-sm text-muted-foreground">{v as string}</p></div></div>;
+          {[
+            { Icon: MapPin, title: "Head Office", value: ADDRESS, href: undefined },
+            { Icon: Mail, title: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+            { Icon: Mail, title: "Second Email", value: SECONDARY_EMAIL, href: `mailto:${SECONDARY_EMAIL}` },
+            { Icon: MessageCircle, title: "WhatsApp", value: WHATSAPP_NUMBER, href: WHATSAPP_URL },
+            { Icon: Globe, title: "Website", value: WEBSITE, href: WEBSITE_URL },
+          ].map(({ Icon, title, value, href }) => {
+            return <div key={title} className="flex gap-4 rounded-xl border border-border bg-card p-5"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-gradient text-primary-foreground"><Icon className="h-5 w-5" /></span><div className="min-w-0"><p className="font-display text-xl">{title}</p>{href ? <a href={href} target={href.startsWith("https:") ? "_blank" : undefined} rel="noopener noreferrer" className="break-words text-sm text-muted-foreground hover:text-primary">{value}</a> : <p className="break-words text-sm text-muted-foreground">{value}</p>}</div></div>;
           })}
         </div>
         <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-border bg-card p-8">

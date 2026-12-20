@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, Check } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
-import { EMAIL, services } from "@/lib/site-data";
+import { EMAIL, SECONDARY_EMAIL, services } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/booking")({
@@ -38,7 +38,7 @@ function Booking() {
               <li key={item} className="flex items-center gap-3"><span className="grid h-7 w-7 place-items-center rounded-full bg-brand-gradient text-primary-foreground"><Check className="h-4 w-4" /></span>{item}</li>
             ))}
           </ul>
-          <p className="mt-8 border-t border-border pt-5 text-sm text-muted-foreground">Prefer email? Write to <a className="text-primary hover:underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <p className="mt-8 border-t border-border pt-5 text-sm text-muted-foreground">Prefer email? Write to <a className="text-primary hover:underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> or <a className="break-words text-primary hover:underline" href={`mailto:${SECONDARY_EMAIL}`}>{SECONDARY_EMAIL}</a>.</p>
         </aside>
 
         <form onSubmit={submit} className="grid gap-5 rounded-3xl border border-border bg-card p-6 md:p-8">

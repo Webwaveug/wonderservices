@@ -1,5 +1,7 @@
 # Current work
 
+- [x] Correct Stviez's languages throughout the website, update official contact details, and add a floating WhatsApp link.
+
 - [x] Upload and place the six supplied song posters in the home slider.
 - [x] Replace the home and About page imagery with the supplied About and Steven Osito photos.
 - [x] Centre and strengthen the navigation; add hover arrows and division/service dropdowns.

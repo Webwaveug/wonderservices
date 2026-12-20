@@ -3,7 +3,7 @@ import { HeroSlider } from "@/components/site/HeroSlider";
 import { SectionTitle } from "@/components/site/PageHero";
 import { VideoGrid } from "@/components/site/VideoGrid";
 import { BuyMusicSection, MerchSection, ServiceCards } from "@/components/site/Sections";
-import { songs } from "@/lib/site-data";
+import { ARTIST_LANGUAGES, songs } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
 import aboutWonder from "@/assets/about-wonder.jpeg";
 import founder from "@/assets/steven-osito.jpeg";
@@ -41,11 +41,11 @@ function Index() {
           <div>
             <SectionTitle eyebrow="Our Founder" title="Steven Osito – Stviez" />
             <div className="space-y-4 text-muted-foreground">
-              <p>Wonder Services was founded by Mr. Steven Osito, known professionally as Stviez, a Ugandan musician based in the United States. Stviez creates music in Luganda and Kiswahili that resonates with listeners in Uganda and the wider East African region.</p>
+              <p>Wonder Services was founded by Mr. Steven Osito, known professionally as Stviez, a Ugandan musician based in the United States. Stviez sings in {ARTIST_LANGUAGES}, connecting with listeners in Uganda, East Africa and beyond.</p>
               <p>Through relationships with media personalities and media houses in Uganda, he has developed valuable insight into how artists and creative projects reach audiences — insight that shapes the company's approach to promotion and entertainment.</p>
             </div>
             <dl className="mt-8 grid grid-cols-2 gap-4">
-              {[["Stage name", "Stviez"], ["Languages", "Luganda & Kiswahili"], ["YouTube", "Stviez Osito"], ["Role", "Founder"]].map(([k, v]) => (
+              {[["Stage name", "Stviez"], ["Languages", ARTIST_LANGUAGES], ["YouTube", "Stviez Osito"], ["Role", "Founder"]].map(([k, v]) => (
                 <div key={k} className="rounded-xl border border-border p-4"><dt className="text-xs uppercase tracking-widest text-primary">{k}</dt><dd className="mt-1 font-display text-2xl">{v}</dd></div>
               ))}
             </dl>
