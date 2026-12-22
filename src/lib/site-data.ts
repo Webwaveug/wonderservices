@@ -5,7 +5,7 @@ import mamboMingi from "@/assets/poster-mambo-mingi.png";
 import bwotyo from "@/assets/poster-bwotyo.png";
 import keepMoving from "@/assets/poster-keep-moving.png";
 import musicPromotion from "@/assets/service-music-promotion.jpg";
-import artistManagement from "@/assets/service-artist-management.jpg";
+import artistManagement from "@/assets/artist-management-meeting.png";
 import eventsManagement from "@/assets/service-events-management.jpg";
 import stageManagement from "@/assets/service-stage-management.jpg";
 import toursTravel from "@/assets/service-tours-travel.jpg";

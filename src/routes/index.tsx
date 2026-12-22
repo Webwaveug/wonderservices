@@ -58,6 +58,9 @@ function Index() {
         <ServiceCards />
       </section>
 
+      <MerchSection />
+      <BuyMusicSection />
+
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-24">
           <SectionTitle eyebrow="Watch & Listen" title="Music Videos" text="Press play and enjoy the latest from Stviez and Wonder Music." />
@@ -66,8 +69,6 @@ function Index() {
         </div>
       </section>
 
-      <MerchSection />
-      <BuyMusicSection />
     </>
   );
 }

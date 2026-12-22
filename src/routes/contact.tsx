@@ -4,6 +4,7 @@ import { Mail, MapPin, Globe, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { ADDRESS, EMAIL, SECONDARY_EMAIL, WEBSITE, WEBSITE_URL, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/site-data";
 import { seo } from "@/lib/seo";
+import { contactEnquirySchema } from "@/lib/contact-enquiry";
 
 export const Route = createFileRoute("/contact")({
   head: () => seo("Contact Us", "Get in touch with Wonder Services Limited in Hawthorne, California."),
@@ -11,10 +12,17 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const [f, setF] = useState({ name: "", email: "", service: "Music Promotion", message: "" });
+  const [f, setF] = useState({ name: "", email: "", phone: "", service: "Music Promotion", message: "" });
+  const [error, setError] = useState("");
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const body = `Name: ${f.name}\nEmail: ${f.email}\nService: ${f.service}\n\n${f.message}`;
+    const result = contactEnquirySchema.safeParse(f);
+    if (!result.success) {
+      setError(result.error.issues[0]?.message ?? "Please check your details.");
+      return;
+    }
+    setError("");
+    const body = `Name: ${result.data.name}\nEmail: ${result.data.email}\nPhone Number: ${result.data.phone}\nService: ${result.data.service}\n\n${result.data.message}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: " + f.service)}&body=${encodeURIComponent(body)}`;
   };
   const input = "w-full rounded-lg border border-input bg-background px-4 py-3 outline-hidden focus:border-primary";
@@ -35,15 +43,17 @@ function Contact() {
         </div>
         <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-border bg-card p-8">
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1 text-sm">Name<input required className={input} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
-            <label className="grid gap-1 text-sm">Email<input required type="email" className={input} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
+            <label className="grid gap-1 text-sm">Name<input required maxLength={100} autoComplete="name" className={input} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
+            <label className="grid gap-1 text-sm">Email<input required type="email" maxLength={255} autoComplete="email" className={input} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
           </div>
+          <label className="grid gap-1 text-sm">Phone Number<input required type="tel" maxLength={30} autoComplete="tel" className={input} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
           <label className="grid gap-1 text-sm">Service
             <select className={input} value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })}>
               {["Music Promotion", "Artist Management", "Events Management", "Stage Management", "Tours & Travel", "Commercial Cleaning", "Garment Design & Branding", "Product Promotion", "Buy Music"].map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
-          <label className="grid gap-1 text-sm">Message<textarea required rows={6} className={input} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} /></label>
+          <label className="grid gap-1 text-sm">Message<textarea required maxLength={2000} rows={6} className={input} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} /></label>
+          {error && <p role="alert" className="text-sm text-primary">{error}</p>}
           <button className="rounded-full bg-brand-gradient px-6 py-3 font-semibold text-primary-foreground glow-brand">Send message</button>
         </form>
       </section>

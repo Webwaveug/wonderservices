@@ -44,9 +44,6 @@ export function ServiceCards() {
           </article>
         );
       })}
-      <Link to="/contact" className="grid min-h-64 place-items-center rounded-2xl bg-brand-gradient p-6 text-center text-primary-foreground">
-        <span><span className="block font-display text-4xl">Start a project</span><span className="text-sm font-semibold">Talk to our team →</span></span>
-      </Link>
     </div>
   );
 }
